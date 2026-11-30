@@ -1974,7 +1974,7 @@ carregarExemplo();
   }
  }, {
   t: "Oi! Eu sou o Bot da Conciliação 👋",
-  p: "A base sai do Power BI e vira esta tabela: cada linha é um tipo de lançamento e cada coluna um dia. Eu aplico a <b>regra de prazo</b> de cada modalidade e pinto as células sozinho.",
+  p: "A base sai do Power BI e vira esta tabela: cada linha é um tipo de lançamento e cada coluna um dia. Eu aplico a <b>regra de prazo</b> de cada modalidade e coloro as células sozinho.",
   el: () => q("#piv")
  }, {
   t: "Verde com 0,00: zerou sozinho",
@@ -2029,7 +2029,7 @@ carregarExemplo();
   card: [ "Parte 3 de 5", "Consolidado", "O que zerou, com os documentos prontos para copiar e compensar na F.13 do SAP" ]
  }, {
   t: "A aba Consolidado",
-  p: "Antes, uma macro levava as células pintadas para a guia Consolidado e eu copiava os documentos. Agora o que zera já cai aqui.",
+  p: "Antes, eu marcava à mão as células que zeravam e a macro trazia esses valores para a guia Consolidado. Agora o que zera já cai aqui.",
   go: () => q('.aba[data-aba="cons"]'),
   act: async el => {
    click(el);

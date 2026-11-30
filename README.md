@@ -16,8 +16,8 @@ Antes, a conciliação era montada à mão todo dia:
 
 1. Extrair a transação **FBL3N** no SAP, com as contas juntas, mas **uma empresa de cada vez**.
 2. Rodar uma **macro** que aplicava as fórmulas e gerava a tabela dinâmica.
-3. **Pintar à mão** as células que zeravam, seguindo o fluxo de cada modalidade, porque a macro não conhecia as regras.
-4. A **macro** levava só o que foi pintado para a guia **Consolidado**, de onde eu copiava os documentos para compensar.
+3. **Marcar à mão** as células que zeravam, seguindo o fluxo de cada modalidade, porque a macro não conhecia as regras.
+4. A **macro** trazia só os valores marcados para a guia **Consolidado**, de onde eu copiava os documentos para compensar na F.13 do SAP.
 5. **Digitar o relatório de diferenças** e enviar no grupo.
 
 Isso levava **cerca de 3 horas por dia**.
@@ -27,7 +27,7 @@ Isso levava **cerca de 3 horas por dia**.
 | Etapa | Antes | Agora |
 |---|---|---|
 | Base | FBL3N extraída à mão, empresa por empresa, e lenta para carregar | Consulta salva no Power BI e exportada pelo Power Automate; no uso real, a página confere o arquivo a cada 2 minutos (na demo, os dados são fixos) |
-| Conferência | Pintar célula por célula | Regras de float aplicadas sozinhas e cores: verde zerou, laranja repasse a maior, vermelho baixa a maior, amarelo aguardando crédito |
+| Conferência | Marcar célula por célula | Regras de float aplicadas sozinhas e cores: verde zerou, laranja repasse a maior, vermelho baixa a maior, amarelo aguardando crédito |
 | Consolidado | Copiar os documentos que zeraram | Aba pronta com os documentos a compensar |
 | Análise | Olhar tudo, inclusive o que já batia | Foco só na diferença entre baixa e crédito |
 | Relatório | Digitado | Gerado num clique, por empresa e modalidade, com total |
