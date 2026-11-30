@@ -1871,5 +1871,233 @@ $("consGrupo").onchange = renderConsolidado;
 
 carregarExemplo();
 </script>
+<style id="tour-css">
+#tourBtn{position:fixed;right:18px;bottom:18px;z-index:900;background:#16294A;color:#fff;border:0;border-radius:999px;padding:10px 16px 10px 10px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
+#tourBtn svg{width:30px;height:30px}
+#tourHole{position:fixed;z-index:950;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.62);transition:all .35s ease;pointer-events:none;outline:3px solid #F2C94C}
+#tourBox{position:fixed;z-index:960;width:min(380px,92vw);background:#fff;color:#16294A;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.35);padding:16px 16px 12px;transition:top .35s ease,left .35s ease;font-size:14.5px;line-height:1.5}
+#tourBox .tb-h{display:flex;gap:12px;align-items:flex-start}
+#tourBox .bot{flex:0 0 58px;height:58px}
+#tourBox h4{margin:2px 0 4px;font-size:15.5px}
+#tourBox p{margin:0}
+#tourBox .tb-f{display:flex;align-items:center;gap:8px;margin-top:12px}
+#tourBox .tb-f span{margin-right:auto;font-size:12px;color:#6b7a90}
+#tourBox button{border:1px solid #c9d3e2;background:#fff;color:#16294A;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}
+#tourBox button.pr{background:#16294A;color:#fff;border-color:#16294A}
+#tourBox .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#FDF1C7;color:#7a5a00;margin-bottom:4px}
+.bot .eye{animation:blink 3.2s infinite;transform-origin:center}
+.bot .arm{animation:wave 1.4s ease-in-out infinite;transform-origin:52px 40px}
+.bot .ant{animation:glow 1.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes glow{0%,100%{fill:#F2C94C}50%{fill:#ff8a3d}}
+@media (max-width:700px){#tourBtn b{display:none}}
+</style>
+<button id="tourBtn" type="button" onclick="tourIniciar()" title="Ver o tour guiado"><svg viewBox="0 0 64 64"><use href="#botSym"/></svg><b>Tour guiado</b></button>
+<svg width="0" height="0" style="position:absolute"><symbol id="botSym" viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#9fb3d1" stroke-width="3"/><circle class="ant" cx="32" cy="6" r="4" fill="#F2C94C"/><rect x="12" y="14" width="40" height="30" rx="10" fill="#2E5FA8"/><rect x="17" y="19" width="30" height="19" rx="7" fill="#e9f1ff"/><g class="eye"><circle cx="26" cy="28" r="3.2" fill="#16294A"/><circle cx="38" cy="28" r="3.2" fill="#16294A"/></g><path d="M27 33 q5 4 10 0" stroke="#16294A" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="46" width="24" height="12" rx="5" fill="#2E5FA8"/><rect class="arm" x="50" y="34" width="6" height="16" rx="3" fill="#2E5FA8"/><rect x="8" y="38" width="6" height="14" rx="3" fill="#2E5FA8"/><circle cx="32" cy="52" r="2.5" fill="#F2C94C"/></symbol></svg>
+<script>(function() {
+ const q = s => document.querySelector(s);
+ const linha = t => [ ...document.querySelectorAll("#piv tr") ].find(tr => {
+  const r = tr.querySelector("td.rot");
+  return r && r.textContent.toUpperCase().startsWith(t);
+ });
+ const emp = i => {
+  const b = document.querySelectorAll("#chips .chip")[i];
+  if (b && !b.classList.contains("on")) b.click();
+ };
+ const aba = a => {
+  const x = q('.aba[data-aba="' + a + '"]');
+  if (x && !x.classList.contains("ativa")) x.click();
+ };
+ const fecha = () => {
+  try {
+   fecharDetalhe();
+  } catch (e) {}
+  try {
+   fecharRelatorio();
+  } catch (e) {}
+ };
+ const S = [ {
+  t: "Oi! Eu sou o Bot da Conciliação 👋",
+  p: "Em 1 minuto te mostro os problemas que esta ferramenta resolve na conciliação diária de <b>baixas × créditos</b>. Os dados e as regras são <b>fictícios</b>, só para ilustrar.",
+  el: null,
+  pre: () => {
+   fecha();
+   aba("piv");
+   emp(0);
+  }
+ }, {
+  k: "Antes",
+  t: "Uma empresa de cada vez",
+  p: "Antes era preciso exportar a base no SAP empresa por empresa. Aqui todas ficam na mesma tela, e o ⚠ mostra quem tem alerta.",
+  el: () => q("#chips")
+ }, {
+  t: "A base vira uma tabela que se colore",
+  p: "Cada linha é uma modalidade e cada coluna um dia. A ferramenta aplica a <b>regra de prazo</b> de cada modalidade (o crédito pode cair no mesmo dia ou no dia seguinte) e pinta a célula sozinha.",
+  el: () => q("#piv")
+ }, {
+  k: "Problema resolvido",
+  t: "Verde: zerou sozinho",
+  p: "Baixa e crédito bateram dentro do prazo. Isso eu não preciso mais conferir nem pintar à mão.",
+  el: () => q("#piv td.c.ok")
+ }, {
+  k: "Problema resolvido",
+  t: "Alerta de atraso",
+  p: "Diferença recente em Boleto ou Pix vira alerta no topo. Aqui caiu um crédito de terceiro na conta, sem baixa. Assim eu ajo antes que acumule.",
+  el: () => q("#alerta")
+ }, {
+  k: "Problema resolvido",
+  t: "Baixa em duplicidade",
+  p: "Uma baixa de Pix entrou duas vezes e foi estornada no dia seguinte. Marquei as duas como <b>conciliado manual</b> (verde listrado), e elas saem da diferença.",
+  el: () => q("#piv td.c.man")
+ }, {
+  k: "Problema resolvido",
+  t: "Estorno que se anula",
+  p: "Lançamento e estorno no mesmo valor se cancelam e contam como zerados. Estorno sem par fica visível para análise.",
+  el: () => linha("ESTORNO")
+ }, {
+  t: "Vermelho: a diferença que sobra",
+  p: "É só aqui que eu foco a análise. Neste caso, a liquidação de um boleto veio a menor.",
+  el: () => q("#piv td.c.dif")
+ }, {
+  k: "Problema resolvido",
+  t: "Crédito de terceiro",
+  p: "Crédito que não é da empresa é marcado como <b>retirada pelo financeiro</b> (roxo): sai da diferença e vai para uma planilha própria.",
+  el: () => q("#piv td.temret") || q("#piv td.retirada")
+ }, {
+  t: "Sem regra, mas à vista",
+  p: "Tarifas, devoluções e outros lançamentos sem regra aparecem somados, sem cor, para não sumirem da análise.",
+  el: () => linha("TARIFA")
+ }, {
+  k: "Problema resolvido",
+  t: "Repasse a maior",
+  p: "Na Empresa Beta, laranja indica repasse maior que a baixa: chave presa ou baixa pendente. Dá para marcar como pendente de baixa.",
+  el: () => q("#piv td.c.pendbx"),
+  pre: () => emp(1)
+ }, {
+  t: "Resumo em números",
+  p: "Os cards mostram na hora quanto zerou, quanto tem diferença, quanto aguarda crédito e quanto está pendente.",
+  el: () => q("#cards")
+ }, {
+  k: "Antes",
+  t: "Consolidado pronto",
+  p: "Antes, uma macro levava as células pintadas para a guia Consolidado, e de lá eu copiava os documentos para compensar. Agora o que zera já cai aqui, com os documentos prontos.",
+  el: () => q('.aba[data-aba="cons"]'),
+  pre: () => aba("cons")
+ }, {
+  k: "Antes",
+  t: "Relatório num clique",
+  p: "O relatório de diferenças por empresa e modalidade, que eu digitava todo dia, sai pronto para copiar e enviar no grupo.",
+  el: () => q('button[onclick="abrirRelatorio()"]'),
+  pre: () => {
+   aba("piv");
+   emp(0);
+  }
+ }, {
+  t: "Resultado: de 3 h para 1h30 por dia ⏱",
+  p: "Sem exportar a base à mão e sem conferir o que já bate, sobra tempo só para as diferenças. Agora é com você: clique numa célula para ver os documentos, ou use Ctrl + clique para somar várias. 🚀",
+  el: null
+ } ];
+ let i = 0, hole, box;
+ function pos() {
+  const st = S[i];
+  const el = st.el && st.el();
+  if (el) {
+   el.scrollIntoView({
+    block: "center",
+    inline: "center",
+    behavior: "instant"
+   });
+   const r = el.getBoundingClientRect(), pad = 6;
+   Object.assign(hole.style, {
+    display: "block",
+    top: r.top - pad + "px",
+    left: r.left - pad + "px",
+    width: r.width + pad * 2 + "px",
+    height: r.height + pad * 2 + "px"
+   });
+   const bw = box.offsetWidth, bh = box.offsetHeight, vw = innerWidth, vh = innerHeight;
+   let top = r.bottom + 14, left = Math.min(Math.max(10, r.left), vw - bw - 10);
+   if (top + bh > vh - 10) top = r.top - bh - 14;
+   if (top < 10) {
+    top = Math.min(vh - bh - 10, Math.max(10, r.top + 10));
+    left = r.right + 14 + bw < vw ? r.right + 14 : Math.max(10, r.left - bw - 14);
+   }
+   box.style.top = top + "px";
+   box.style.left = left + "px";
+  } else {
+   Object.assign(hole.style, {
+    display: "block",
+    top: "50%",
+    left: "50%",
+    width: "0px",
+    height: "0px"
+   });
+   box.style.top = Math.max(10, (innerHeight - box.offsetHeight) / 2) + "px";
+   box.style.left = (innerWidth - box.offsetWidth) / 2 + "px";
+  }
+ }
+ function show() {
+  const st = S[i];
+  if (st.pre) st.pre();
+  if (!st.el || st.el()) ; else if (i < S.length - 1) {
+   i++;
+   return show();
+  }
+  box.innerHTML = `<div class="tb-h"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><div>${st.k ? `<span class="tag">${st.k}</span>` : ""}<h4>${st.t}</h4><p>${st.p}</p></div></div><div class="tb-f"><span>${i + 1} de ${S.length}</span>${i ? '<button data-a="v">Voltar</button>' : '<button data-a="x">Pular</button>'}<button class="pr" data-a="n">${i < S.length - 1 ? "Próximo" : "Explorar a demo"}</button></div>`;
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+   const a = b.dataset.a;
+   if (a === "n") if (i < S.length - 1) {
+    i++;
+    show();
+   } else fim(); else if (a === "v") {
+    i--;
+    show();
+   } else fim();
+  });
+  requestAnimationFrame(pos);
+ }
+ function fim() {
+  hole && hole.remove();
+  box && box.remove();
+  hole = box = null;
+  removeEventListener("resize", pos);
+  try {
+   localStorage.setItem("conciliaDemo_tourVisto", "1");
+  } catch (e) {}
+ }
+ window.tourIniciar = function() {
+  fim();
+  i = 0;
+  hole = document.createElement("div");
+  hole.id = "tourHole";
+  box = document.createElement("div");
+  box.id = "tourBox";
+  document.body.append(hole, box);
+  addEventListener("resize", pos);
+  show();
+ };
+ addEventListener("keydown", e => {
+  if (!box) return;
+  if (e.key === "Escape") fim();
+  if (e.key === "ArrowRight" && i < S.length - 1) {
+   i++;
+   show();
+  }
+  if (e.key === "ArrowLeft" && i > 0) {
+   i--;
+   show();
+  }
+ });
+ addEventListener("load", () => setTimeout(() => {
+  let v = null;
+  try {
+   v = localStorage.getItem("conciliaDemo_tourVisto");
+  } catch (e) {}
+  if (!v) tourIniciar();
+ }, 1200));
+})();
+</script>
+
 </body>
 </html>

@@ -4,6 +4,8 @@ Ferramenta em **HTML, CSS e JavaScript** que concilia, por dia e por modalidade,
 
 🔗 **Demonstração:** https://brendacarmosa-create.github.io/conciliacao.html
 
+🤖 **Tour guiado:** ao abrir a demo, um robozinho mostra passo a passo os problemas que a ferramenta resolve (estorno, baixa em duplicidade, crédito de terceiro, repasse a maior, consolidado e relatório). Dá para rever pelo botão "Tour guiado".
+
 > **Aviso:** implementação independente, feita para portfólio, com **dados 100% fictícios** gerados por script (Empresas Alfa, Beta e Gama, Banco Exemplo) e **regras genéricas**. Não representa dados, contas, regras nem processos de nenhuma empresa real.
 
 ![Tabela dinâmica](img/conciliacao-tabela.webp)
