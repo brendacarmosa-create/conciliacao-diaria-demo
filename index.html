@@ -1885,33 +1885,51 @@ $("consGrupo").onchange = renderConsolidado;
 carregarExemplo();
 </script>
 <style id="tour-css">
-#tourBtn{position:fixed;right:18px;bottom:18px;z-index:900;background:#16294A;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
-#tourBtn svg{width:32px;height:32px}
-#tourHole{position:fixed;z-index:950;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.45);transition:all .45s ease;pointer-events:none;outline:3px solid #F2C94C}
-#tourBox{position:fixed;z-index:970;width:min(390px,92vw);background:#fff;color:#16294A;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.35);padding:14px 16px 10px;transition:top .45s ease,left .45s ease;font-size:14.5px;line-height:1.5}
+#tourBlock{position:fixed;inset:0;z-index:940;background:transparent;cursor:default}
+#tourHole{position:fixed;z-index:950;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.50);transition:all .5s ease;pointer-events:none;outline:3px solid #F2C94C}
+#tourBox{position:fixed;z-index:970;width:min(420px,92vw);background:#fff;color:#16294A;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.35);padding:14px 16px 10px;transition:top .45s ease,left .45s ease;font-size:15px;line-height:1.55}
 #tourBox .tb-h{display:flex;gap:12px;align-items:flex-start}
 #tourBox .bot{flex:0 0 56px;height:56px}
-#tourBox h4{margin:2px 0 4px;font-size:15.5px}
+#tourBox h4{margin:2px 0 4px;font-size:16px}
 #tourBox p{margin:0}
-#tourBox .tb-f{display:flex;align-items:center;gap:6px;margin-top:10px}
-#tourBox .tb-f .pg{margin-right:auto;font-size:12px;color:#6b7a90}
-#tourBox button{border:1px solid #c9d3e2;background:#fff;color:#16294A;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer;font-size:13px}
-#tourBox button.pr{background:#16294A;color:#fff;border-color:#16294A}
-#tourBox .bar{height:3px;background:#e7edf6;border-radius:3px;margin-top:8px;overflow:hidden}
-#tourBox .bar i{display:block;height:100%;width:0;background:#F2C94C}
 #tourBox .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#FDF1C7;color:#7a5a00;margin-bottom:4px}
-#tourCard{position:fixed;inset:0;z-index:980;background:#16294A;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;border-left:10px solid #F2C94C;opacity:0;transition:opacity .4s}
+#tourBox .bar,#tourCard .bar{height:3px;background:#e7edf6;border-radius:3px;margin-top:10px;overflow:hidden}
+#tourCard .bar{background:rgba(255,255,255,.15);position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0}
+#tourBox .bar i,#tourCard .bar i{display:block;height:100%;width:0;background:#F2C94C}
+.tctl{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tctl .pg{margin-right:auto;font-size:12px;color:#6b7a90}
+.tctl button{border:1px solid #c9d3e2;background:#fff;color:#16294A;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer;font-size:13px}
+.tctl button.pr{background:#16294A;color:#fff;border-color:#16294A}
+#tourCard{position:fixed;inset:0;z-index:980;background:radial-gradient(1200px 600px at 85% 20%,#24427a 0%,#16294A 55%,#0f1d36 100%);color:#fff;display:flex;align-items:center;padding:0 8vw;border-left:10px solid #F2C94C;opacity:0;transition:opacity .45s}
 #tourCard.on{opacity:1}
-#tourCard .k{color:#F2C94C;font-weight:800;letter-spacing:.06em;font-size:15px;text-transform:uppercase}
-#tourCard h2{font-size:clamp(30px,4.6vw,56px);margin:10px 0 8px;line-height:1.1}
-#tourCard p{font-size:clamp(16px,1.8vw,22px);color:#c8d4ea;margin:0;max-width:900px}
-#tourCard .ft{position:absolute;left:9vw;bottom:34px;font-size:13px;color:#8fa3c4}
-#tourCard .logo{position:absolute;left:9vw;top:34px;background:#fff;color:#16294A;font-weight:800;border-radius:8px;padding:6px 12px;letter-spacing:.06em}
+#tourCard .sl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:5vw;align-items:center;width:100%}
+#tourCard .k{color:#F2C94C;font-weight:800;letter-spacing:.07em;font-size:14px;text-transform:uppercase}
+#tourCard h2{font-size:clamp(30px,4.4vw,58px);margin:8px 0 8px;line-height:1.08}
+#tourCard .sub{font-size:clamp(16px,1.7vw,21px);color:#c8d4ea;margin:0 0 18px;max-width:900px}
+#tourCard ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:860px}
+#tourCard li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(15px,1.45vw,19px);line-height:1.45;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+#tourCard li.in{opacity:1;transform:none}
+#tourCard li i{flex:0 0 26px;height:26px;border-radius:8px;background:#F2C94C;color:#16294A;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+#tourCard li b{color:#fff}
+#tourCard .big{display:grid;place-items:center;gap:10px;text-align:center}
+#tourCard .big svg{width:min(220px,22vw);height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+#tourCard .big .num{font-size:clamp(26px,3vw,40px);font-weight:800;color:#F2C94C;line-height:1.1}
+#tourCard .big .lab{font-size:14px;color:#c8d4ea}
+#tourCard .logo{position:absolute;left:8vw;top:30px;background:#fff;color:#16294A;font-weight:800;border-radius:8px;padding:6px 12px;letter-spacing:.06em}
 #tourCard .logo b{color:#F2A500}
-#tourCard .bt{position:absolute;right:34px;bottom:28px;display:flex;gap:8px}
-#tourCard .bt button{background:transparent;border:1px solid #5f76a0;color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer}
-#tourCard .bt button.pr{background:#F2C94C;color:#16294A;border-color:#F2C94C}
-#tourCursor{transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .3s;position:fixed;z-index:990;left:0;top:0;width:46px;height:46px;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.3,1);transform:translate(-80px,-80px)}
+#tourCard .ft{position:absolute;left:8vw;bottom:26px;font-size:13px;color:#8fa3c4}
+#tourCard .tctl{position:absolute;right:30px;bottom:20px;margin:0}
+#tourCard .tctl button{background:transparent;border-color:#5f76a0;color:#fff}
+#tourCard .tctl button.pr{background:#F2C94C;color:#16294A;border-color:#F2C94C}
+#tourCard .tctl a{color:#fff;border:1px solid #5f76a0;border-radius:8px;padding:5px 11px;font-weight:600;font-size:13px;text-decoration:none}
+#tourCard .tctl .pg{color:#8fa3c4}
+#tourSteps{position:fixed;z-index:975;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(22,41,74,.92);padding:5px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 12px/1 system-ui,sans-serif}
+#tourSteps span{color:#9fb3d1;padding:6px 10px;border-radius:999px;white-space:nowrap}
+#tourSteps span.on{background:#F2C94C;color:#16294A}
+#tourSteps span.ok{color:#fff}
+#tourBtn{position:fixed;right:18px;bottom:84px;z-index:900;background:#16294A;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
+#tourBtn svg{width:32px;height:32px}
+#tourCursor{position:fixed;z-index:990;left:0;top:0;width:46px;height:46px;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .3s;transform:translate(-80px,-80px)}
 #tourCursor .ptr{position:absolute;left:0;top:0;width:22px;height:22px}
 #tourCursor .mini{position:absolute;left:14px;top:14px;width:30px;height:30px}
 #tourCursor .rip{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid #F2C94C;opacity:0}
@@ -1923,12 +1941,12 @@ carregarExemplo();
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
 @keyframes glow{0%,100%{fill:#F2C94C}50%{fill:#ff8a3d}}
-@media (max-width:700px){#tourBtn b{display:none}}
+@media (max-width:820px){#tourCard .sl{grid-template-columns:1fr}#tourCard .big{display:none}#tourSteps{display:none}}
 </style>
-<button id="tourBtn" type="button" onclick="tourIniciar()" title="Ver o tour guiado"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><b>Tour guiado</b></button>
 <svg width="0" height="0" style="position:absolute"><symbol id="botSym" viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#9fb3d1" stroke-width="3"/><circle class="ant" cx="32" cy="6" r="4" fill="#F2C94C"/><rect x="12" y="14" width="40" height="30" rx="10" fill="#2E5FA8"/><rect x="17" y="19" width="30" height="19" rx="7" fill="#e9f1ff"/><g class="eye"><circle cx="26" cy="28" r="3.2" fill="#16294A"/><circle cx="38" cy="28" r="3.2" fill="#16294A"/></g><path d="M27 33 q5 4 10 0" stroke="#16294A" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="46" width="24" height="12" rx="5" fill="#2E5FA8"/><rect class="arm" x="50" y="34" width="6" height="16" rx="3" fill="#2E5FA8"/><rect x="8" y="38" width="6" height="14" rx="3" fill="#2E5FA8"/><circle cx="32" cy="52" r="2.5" fill="#F2C94C"/></symbol></svg>
 <script>(function() {
  const q = s => document.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
+ const FT = "Conciliação diária de baixas × créditos · Banco Exemplo · dados fictícios", LOGO = "CONCILIA<b>·</b>DEMO", BACK = "https://brendacarmosa-create.github.io/#projetos";
  const linha = t => [ ...document.querySelectorAll("#piv tr") ].find(tr => {
   const r = tr.querySelector("td.rot");
   return r && r.textContent.toUpperCase().startsWith(t.toUpperCase());
@@ -1962,44 +1980,116 @@ carregarExemplo();
    esvaziarCesta();
   } catch (e) {}
  };
- let hole, box, cur, card, run = 0, paused = false, idx = 0;
- const FT = "Conciliação diária de baixas × créditos · Banco Exemplo · dados fictícios";
+ function dbl(el) {
+  if (!el) return;
+  el.dispatchEvent(new MouseEvent("dblclick", {
+   bubbles: true,
+   cancelable: true,
+   view: window,
+   detail: 2
+  }));
+  cur.classList.remove("clk");
+  void cur.offsetWidth;
+  cur.classList.add("clk");
+ }
+ async function rolar(sc, px, ms) {
+  if (!sc) return;
+  const n = Math.ceil(ms / 30);
+  for (let i = 0; i < n; i++) {
+   sc.scrollTop += px / n;
+   await sleep(30);
+  }
+ }
+ function selecionar(sel, txt) {
+  const s = q(sel);
+  if (!s) return;
+  const o = [ ...s.options ].find(o => o.textContent.toUpperCase().includes(txt.toUpperCase())) || s.options[1];
+  if (o) {
+   s.value = o.value;
+   s.dispatchEvent(new Event("change", {
+    bubbles: true
+   }));
+  }
+  cur.classList.remove("clk");
+  void cur.offsetWidth;
+  cur.classList.add("clk");
+ }
+ const tedCel = () => linha("TED RECEBIDO")?.querySelector("td.c:not(.vazio)");
  const ROT = [ {
-  card: [ "Demonstração", "Conciliação diária de baixas × créditos", "Banco Exemplo · ferramenta automática · dados e regras fictícios" ],
+  card: {
+   k: "Demonstração",
+   t: "Conciliação diária de baixas × créditos",
+   sub: "Banco Exemplo · dados e regras fictícios",
+   bul: [ "A base vem de uma consulta salva no <b>Power BI</b>, exportada pelo <b>Power Automate</b> de hora em hora", "A página aplica a <b>regra de prazo</b> de cada modalidade e colore a tabela sozinha", "O que bate sai conciliado e eu foco <b>só na diferença</b>" ],
+   num: "3 h → 1h30",
+   lab: "por dia na conciliação"
+  },
   pre: () => {
-   tourReset();
+   try {
+    tourReset();
+   } catch (e) {}
    limpa();
    aba("piv");
    emp(0);
+   const f = q("#fConta");
+   if (f && f.value) {
+    f.value = "";
+    f.dispatchEvent(new Event("change", {
+     bubbles: true
+    }));
+   }
+   scrollTo(0, 0);
   }
  }, {
-  t: "Oi! Eu sou o Bot da Conciliação 👋",
-  p: "A base sai do Power BI e vira esta tabela: cada linha é um tipo de lançamento e cada coluna um dia. Eu aplico a <b>regra de prazo</b> de cada modalidade e coloro as células sozinho.",
-  el: () => q("#piv")
+  ch: "Visão geral",
+  t: "Empresa e conta",
+  p: "Como no dia a dia, começo pela <b>empresa</b> e escolho a <b>conta</b> do banco que vou conciliar.",
+  go: () => q("#fConta"),
+  act: async el => {
+   selecionar("#fConta", "9000");
+  }
+ }, {
+  t: "A tabela da conciliação",
+  p: "Cada <b>linha</b> é um tipo de lançamento (baixa ou crédito) e cada <b>coluna</b> é um dia. As cores mostram, de cara, o que já bateu e o que tem diferença.",
+  go: () => q("#piv")
  }, {
   t: "Verde com 0,00: zerou sozinho",
-  p: "As transferências entre contas se anulam na própria linha e a célula fica <b>0,00</b>. Verde quer dizer que baixa e crédito bateram, e ninguém precisa conferir à mão.",
-  el: () => q("#piv td.c.ok"),
-  go: () => linha("TRANSF")?.querySelector("td.c.ok")
+  p: "As transferências entre contas se anulam na própria linha e a célula fica <b>0,00</b>. Verde quer dizer que baixa e crédito bateram dentro do prazo: ninguém precisa conferir à mão.",
+  go: () => linha("TRANSF")?.querySelector("td.c.ok") || q("#piv td.c.ok")
  }, {
-  card: [ "Parte 1 de 5", "Conciliação manual", "Encontrando a diferença: a baixa em duplicidade e o estorno, que eu analiso e marco como conciliado" ]
+  t: "Resumo em números",
+  p: "Os cards contam quantas células zeraram, quantas têm diferença, quantas aguardam crédito e quanto está pendente de retirada.",
+  go: () => q("#cards")
  }, {
+  card: {
+   k: "Parte 1 de 5",
+   t: "Conciliação manual",
+   sub: "Encontrando a diferença: o estorno que eu analiso e marco como conciliado",
+   bul: [ "Uma baixa de Pix entrou <b>em duplicidade</b> e ficou vermelha", "Dias depois veio o <b>estorno</b> no mesmo valor", "Seleciono as duas com <b>Ctrl</b>, confiro a soma <b>0,00</b> e marco como <b>conciliada</b>" ],
+   icons: [ "1", "2", "3" ]
+  }
+ }, {
+  ch: "1 · Conciliação manual",
   t: "Uma diferença em vermelho",
-  p: "No dia 28/10 a baixa de Pix está <b>a maior</b>. Clico na célula para ver o que tem dentro.",
+  p: "Em 28/10 a baixa de Pix está <b>a maior</b>. Clico na célula para selecionar.",
   go: () => cel("Pix · baixa", "28/10/26"),
   act: async el => {
    click(el);
   }
  }, {
-  t: "O estorno dias depois",
-  p: "Em 03/11 aparece o <b>estorno</b> da baixa em duplicidade, no mesmo valor. Seguro <b>Ctrl</b> e clico para juntar as duas células.",
+  t: "Ctrl + clique no estorno",
+  p: "Em 03/11 está o <b>estorno</b> dessa baixa, no mesmo valor. Seguro <b>Ctrl</b> e clico para juntar as duas células.",
   go: () => cel("Pix · baixa", "03/11/26"),
   act: async el => {
    click(el, true);
   }
  }, {
-  t: "Soma 0,00: marco como conciliada",
-  p: "Separo só a baixa duplicada e o estorno: juntos somam <b>0,00</b>. Clico em <b>Marcar como conciliada</b>.",
+  t: "A barra de soma",
+  p: "A barra de baixo soma o que está selecionado, como no Excel: <b>média, contagem e soma</b>.",
+  go: () => q("#somaBar")
+ }, {
+  t: "Marcar como conciliada",
+  p: "Deixo selecionadas só a baixa duplicada e o estorno: a soma dá <b>0,00</b>. Clico em <b>Marcar como conciliada</b>.",
   go: () => q("#sbMarcar"),
   act: async el => {
    try {
@@ -2008,87 +2098,197 @@ carregarExemplo();
     atualizarSoma();
    } catch (e) {}
    await sleep(1200);
-   click(q("#sbMarcar"));
-  }
+   const b = q("#sbMarcar");
+   await moveTo(b);
+   click(b);
+  },
+  go2: () => q("#piv td.c.man")
  }, {
-  k: "Problema resolvido",
+  k: "Resolvido",
   t: "Verde listrado",
-  p: "Pronto: a duplicidade e o estorno ficaram como <b>conciliado manual</b> (verde listrado) e saíram da diferença.",
+  p: "A duplicidade e o estorno ficaram como <b>conciliado manual</b> (verde listrado) e saíram da diferença.",
   go: () => q("#piv td.c.man") || cel("Pix · baixa", "28/10/26")
  }, {
-  card: [ "Parte 2 de 5", "Gatilho de atraso", "Boleto e Pix com diferença recente geram alerta" ]
+  card: {
+   k: "Parte 2 de 5",
+   t: "Gatilho de atraso",
+   sub: "Boleto e Pix com diferença atrasada geram alerta",
+   bul: [ "Diferença nos <b>últimos dias úteis</b> vira alerta no topo", "A empresa e a célula ganham o <b>⚠</b>", "Eu ajo antes que a diferença acumule" ],
+   icons: [ "⚠", "⚠", "✓" ]
+  }
  }, {
+  ch: "2 · Gatilho de atraso",
   t: "Alerta no topo",
-  p: "Diferença em Boleto ou Pix nos últimos dias úteis vira alerta. Aqui caiu um crédito de Pix de terceiro, sem baixa.",
+  p: "O alerta mostra a modalidade, o dia, o valor e há quantos dias úteis a diferença está aberta. Aqui caiu um crédito de Pix de terceiro, sem baixa.",
   go: () => q("#alerta")
  }, {
-  t: "A célula marcada com ⚠",
-  p: "A célula do alerta ganha o ⚠, e a empresa também aparece marcada lá em cima. Assim eu ajo antes que a diferença acumule.",
+  t: "A célula com ⚠",
+  p: "Rolo a tabela até o fim: a célula do alerta fica com contorno laranja e o ⚠, e a empresa aparece marcada lá em cima.",
   go: () => q("#piv td.alrt")
  }, {
-  card: [ "Parte 3 de 5", "Consolidado", "O que zerou, com os documentos prontos para copiar e compensar na F.13 do SAP" ]
+  card: {
+   k: "Parte 3 de 5",
+   t: "Consolidado",
+   sub: "O que zerou, com os documentos prontos para compensar",
+   bul: [ "Antes: eu marcava à mão as células que zeravam e a <b>macro</b> trazia esses valores para a guia Consolidado", "Agora: o que zera <b>já cai sozinho</b> no Consolidado, com subtotal 0,00", "Copio os documentos e colo na <b>F.13 do SAP</b> para compensar" ],
+   icons: [ "1", "2", "3" ]
+  }
  }, {
+  ch: "3 · Consolidado",
   t: "A aba Consolidado",
-  p: "Antes, eu marcava à mão as células que zeravam e a macro trazia esses valores para a guia Consolidado. Agora o que zera já cai aqui.",
+  p: "Abro a aba com tudo o que zerou.",
   go: () => q('.aba[data-aba="cons"]'),
   act: async el => {
    click(el);
   }
  }, {
-  t: "Documentos prontos para compensar",
-  p: "Cada grupo que zerou já vem com os números dos documentos. É só <b>copiar e colar na transação F.13 do SAP</b> para compensar.",
+  t: "Grupo por grupo",
+  p: "Cada grupo que zerou aparece com os lançamentos e o <b>subtotal 0,00</b>.",
   go: () => q("#consTab"),
-  pre: () => aba("cons")
+  pre: () => aba("cons"),
+  act: async el => {
+   await rolar(el.closest(".tabwrap") || el.parentElement, 260, 1600);
+  }
  }, {
-  card: [ "Parte 4 de 5", "Retirada pelo financeiro", "Créditos que não são da empresa: marcar e exportar a lista para o financeiro" ],
+  t: "Escolho um grupo",
+  p: "Filtro um grupo, por exemplo o <b>Pix</b>, para ver só os documentos dele.",
+  go: () => q("#consGrupo"),
+  act: async el => {
+   selecionar("#consGrupo", "PIX");
+  },
+  go2: () => q("#consTab")
+ }, {
+  k: "Resolvido",
+  t: "Copiar e compensar",
+  p: "Clico em <b>Copiar nº dos documentos</b> e colo na transação <b>F.13 do SAP</b> para compensar.",
+  go: () => q('button[onclick="copiarDocs(consLinhas)"]')
+ }, {
+  card: {
+   k: "Parte 4 de 5",
+   t: "Retirada pelo financeiro",
+   sub: "Créditos que não são da empresa: marcar e exportar a lista",
+   bul: [ "Caiu na conta um <b>TED de terceiro</b>", "Abro a célula com <b>duplo clique</b> e marco o lançamento", "<b>Pendente retirada pelo financeiro</b>: sai da diferença e entra na lista em Excel" ],
+   icons: [ "1", "2", "3" ]
+  },
   pre: () => {
+   const g = q("#consGrupo");
+   if (g && g.value) {
+    g.value = "";
+    g.dispatchEvent(new Event("change", {
+     bubbles: true
+    }));
+   }
    aba("piv");
    emp(1);
+   scrollTo(0, 0);
   }
  }, {
-  t: "Um TED que não é nosso",
-  p: "Na Empresa Beta caiu um <b>TED de terceiro</b>. Clico na célula para selecionar.",
-  go: () => linha("TED RECEBIDO")?.querySelector("td.c:not(.vazio)"),
+  ch: "4 · Retirada",
+  t: "Duplo clique na célula",
+  p: "Na Empresa Beta caiu um <b>TED de terceiro</b>. Dou <b>duplo clique</b> na célula para abrir os lançamentos.",
+  go: tedCel,
+  act: async el => {
+   dbl(el);
+  },
+  go2: () => q("#detalhe")
+ }, {
+  t: "Marco o lançamento",
+  p: "No detalhe aparecem o documento, a chave de referência e o valor. Marco o lançamento do TED.",
+  go: () => q("#detTab tbody tr"),
   act: async el => {
    click(el);
   }
  }, {
-  t: "Pendente retirada",
-  p: "Clico em <b>Pendente retirada</b>: o crédito sai da diferença e fica roxo.",
-  go: () => q("#sbRetirar"),
+  t: "Pendente retirada pelo financeiro",
+  p: "Clico em <b>Pendente retirada pelo financeiro</b>: o crédito sai da diferença e fica roxo.",
+  go: () => q("#dsRetirar"),
   act: async el => {
    click(el);
-  }
+  },
+  go2: () => q("#detalhe") || tedCel()
  }, {
-  k: "Problema resolvido",
+  k: "Resolvido",
   t: "Lista para o financeiro",
-  p: "Esse botão exporta em Excel todos os créditos marcados para o financeiro retirar.",
-  go: () => q('button.ret[onclick="exportarRetirada()"]')
+  p: "Esse botão exporta em <b>Excel</b> todos os créditos marcados, para o financeiro fazer a retirada.",
+  go: () => q('button.ret[onclick="exportarRetirada()"]'),
+  pre: () => {
+   try {
+    fecharDetalhe();
+   } catch (e) {}
+  }
  }, {
-  card: [ "Parte 5 de 5", "Relatório de diferenças", "Boleto e Pix dos últimos dias úteis, num clique" ],
+  card: {
+   k: "Parte 5 de 5",
+   t: "Relatório de diferenças",
+   sub: "Boleto e Pix dos últimos dias úteis, num clique",
+   bul: [ "Uma empresa por bloco, por modalidade e dia", "Com <b>total</b> e a <b>observação</b> de cada diferença", "Pronto para <b>colar no grupo</b>: antes eu digitava todo dia" ],
+   icons: [ "1", "2", "3" ]
+  },
   pre: () => {
    emp(0);
+   scrollTo(0, 0);
   }
  }, {
+  ch: "5 · Relatório",
   t: "Relatório num clique",
-  p: "O relatório que eu digitava todo dia, por empresa e modalidade, com total.",
+  p: "Clico em <b>Relatório de diferenças</b>.",
   go: () => q('button[onclick="abrirRelatorio()"]'),
   act: async el => {
    click(el);
   }
  }, {
-  t: "Pronto para enviar no grupo",
-  p: "É só copiar e colar no grupo. Antes isso era digitado à mão.",
-  go: () => q("#relConteudo") || q("#modalRel")
+  t: "Empresa por empresa",
+  p: "Cada empresa num bloco, com Boleto e Pix, o total e a observação (repasse a maior, aguardando crédito…). Desço para ver as outras empresas.",
+  go: () => q("#modalRel .box") || q("#relConteudo"),
+  act: async el => {
+   const sc = [ el, ...el.querySelectorAll("*") ].find(x => x.scrollHeight > x.clientHeight + 40 && getComputedStyle(x).overflowY !== "visible");
+   await rolar(sc, 520, 3200);
+  }
  }, {
-  card: [ "Resultado", "De 3 h para 1h30 por dia", "Sem exportar a base à mão e sem conferir o que já bate: o tempo vai só para as diferenças." ],
+  card: {
+   k: "Resultado",
+   t: "De 3 h para 1h30 por dia",
+   sub: "O tempo vai só para as diferenças",
+   bul: [ "Sem exportar a FBL3N empresa por empresa", "Sem conferir à mão o que já bate pela regra de prazo", "Alerta, consolidado, retirada e relatório prontos" ],
+   num: "−50%",
+   lab: "de tempo por dia"
+  },
   fim: true,
   pre: () => {
-   try {
-    fecharRelatorio();
-   } catch (e) {}
+   limpa();
   }
  } ];
+ const AFTER = () => {
+  try {
+   tourReset();
+  } catch (e) {}
+  limpa();
+  aba("piv");
+  emp(0);
+  const f = q("#fConta");
+  if (f && f.value) {
+   f.value = "";
+   f.dispatchEvent(new Event("change", {
+    bubbles: true
+   }));
+  }
+  scrollTo(0, 0);
+  try {
+   toast("Agora é com você: clique, Ctrl + clique e duplo clique nas células 😉");
+  } catch (e) {}
+ };
+ let hole, box, cur, card, blk, steps, run = 0, paused = false, idx = 0, timer = null;
+ const val = v => typeof v === "function" ? v() : v;
+ const CH = [ ...new Set(ROT.filter(s => s.ch).map(s => s.ch)) ];
+ function chapOf(n) {
+  for (let i = n; i >= 0; i--) if (ROT[i].ch) return ROT[i].ch;
+  return null;
+ }
+ function drawSteps() {
+  const c = chapOf(idx);
+  const ci = CH.indexOf(c);
+  steps.innerHTML = CH.map((x, i) => `<span class="${i === ci ? "on" : i < ci ? "ok" : ""}">${x}</span>`).join("");
+ }
  function click(el, ctrl) {
   if (!el) return;
   const o = {
@@ -2112,9 +2312,9 @@ carregarExemplo();
    inline: "center",
    behavior: "instant"
   });
-  await sleep(60);
+  await sleep(80);
   const r = el.getBoundingClientRect();
-  cur.style.transform = `translate(${r.left + Math.min(r.width / 2, 60)}px,${r.top + r.height / 2}px)`;
+  cur.style.transform = `translate(${r.left + Math.min(r.width / 2, 60)}px,${r.top + Math.min(r.height / 2, 40)}px)`;
   await sleep(950);
  }
  function spot(el) {
@@ -2125,10 +2325,10 @@ carregarExemplo();
   const r = el.getBoundingClientRect(), pad = 6;
   Object.assign(hole.style, {
    display: "block",
-   top: r.top - pad + "px",
+   top: Math.max(4, r.top - pad) + "px",
    left: r.left - pad + "px",
    width: r.width + pad * 2 + "px",
-   height: r.height + pad * 2 + "px"
+   height: Math.min(innerHeight - 8, r.height + pad * 2) + "px"
   });
  }
  function place(el) {
@@ -2141,18 +2341,23 @@ carregarExemplo();
   const r = el.getBoundingClientRect();
   let top = r.bottom + 16, left = Math.min(Math.max(10, r.left), vw - bw - 10);
   if (top + bh > vh - 10) top = r.top - bh - 16;
-  if (top < 10) {
-   top = Math.min(vh - bh - 10, Math.max(10, r.top + 10));
+  if (top < 56) {
+   top = Math.min(vh - bh - 10, Math.max(56, r.top + 10));
    left = r.right + 16 + bw < vw ? r.right + 16 : Math.max(10, r.left - bw - 16);
   }
   box.style.top = top + "px";
   box.style.left = left + "px";
  }
- function ui(st, dur) {
-  box.style.display = "block";
-  box.innerHTML = `<div class="tb-h"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><div>${st.k ? `<span class="tag">${st.k}</span>` : ""}<h4>${st.t}</h4><p>${st.p}</p></div></div><div class="bar"><i></i></div><div class="tb-f"><span class="pg">${idx + 1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused ? "▶ Continuar" : "⏸ Pausar"}</button><button class="pr" data-a="n">Próximo ▶</button><button data-a="x" title="Sair">✕</button></div>`;
-  box.querySelectorAll("button").forEach(b => b.onclick = () => ctrl(b.dataset.a));
-  const i = box.querySelector(".bar i");
+ const ctlHtml = fim => fim ? `<div class="tctl"><a href="${BACK}">← Voltar ao portfólio</a><button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo ▶</button></div>` : `<div class="tctl"><span class="pg">${idx + 1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused ? "▶ Continuar" : "⏸ Pausar"}</button><button class="pr" data-a="n">Próximo ▶</button></div>`;
+ function bindCtl(root) {
+  root.querySelectorAll("button").forEach(b => b.onclick = e => {
+   e.stopPropagation();
+   ctrl(b.dataset.a);
+  });
+ }
+ function bar(root, dur) {
+  const i = root.querySelector(".bar i");
+  if (!i) return;
   i.style.transition = "none";
   i.style.width = "0";
   void i.offsetWidth;
@@ -2161,121 +2366,159 @@ carregarExemplo();
    i.style.width = "100%";
   }
  }
+ function ui(st, P, dur) {
+  box.style.display = "block";
+  box.innerHTML = `<div class="tb-h"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><div>${st.k ? `<span class="tag">${st.k}</span>` : ""}<h4>${val(st.t)}</h4><p>${P}</p></div></div><div class="bar"><i></i></div>${ctlHtml(false)}`;
+  bindCtl(box);
+  bar(box, dur);
+ }
  function ctrl(a) {
-  if (a === "n") go(idx + 1); else if (a === "v") go(Math.max(0, idx - 1 - (ROT[idx - 1] && ROT[idx - 1].card && idx > 1 ? 1 : 0))); else if (a === "p") {
+  if (a === "n") go(idx + 1); else if (a === "v") {
+   let n = idx - 1;
+   while (n > 0 && ROT[n].card && !ROT[n].fim && n > idx - 2) n--;
+   go(Math.max(0, n));
+  } else if (a === "p") {
    paused = !paused;
    if (!paused) go(idx + 1); else {
-    const i = box.querySelector(".bar i");
-    if (i) i.style.transition = "none";
-    box.querySelector('[data-a="p"]').textContent = "▶ Continuar";
+    run++;
+    document.querySelectorAll("#tourBox .bar i,#tourCard .bar i").forEach(i => {
+     const w = getComputedStyle(i).width;
+     i.style.transition = "none";
+     i.style.width = w;
+    });
+    document.querySelectorAll('[data-a="p"]').forEach(b => b.textContent = "▶ Continuar");
    }
-  } else fim();
+  } else if (a === "r") tourIniciar(); else if (a === "x") explorar();
  }
  async function showCard(st, my) {
-  card.innerHTML = `<span class="logo">CONCILIA<b>·</b>DEMO</span><span class="k">${st.card[0]}</span><h2>${st.card[1]}</h2><p>${st.card[2]}</p><span class="ft">${FT}</span><span class="bt">${st.fim ? '<button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo</button>' : '<button data-a="x">Pular tour</button><button class="pr" data-a="n">Continuar ▶</button>'}</span>`;
-  card.querySelectorAll("button").forEach(b => b.onclick = () => {
-   if (b.dataset.a === "r") tourIniciar(); else ctrl(b.dataset.a);
-  });
-  cur.style.opacity = "0";
+  const c = st.card, bul = val(c.bul) || [];
+  const dur = st.fim ? 0 : 2600 + bul.length * 1500;
+  card.innerHTML = `<span class="logo">${LOGO}</span><div class="sl"><div><span class="k">${c.k}</span><h2>${val(c.t)}</h2><p class="sub">${val(c.sub) || ""}</p><ul>${bul.map((b, i) => `<li><i>${c.icons ? c.icons[i] : "✓"}</i><span>${b}</span></li>`).join("")}</ul></div><div class="big"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg>${c.num ? `<div class="num">${val(c.num)}</div><div class="lab">${val(c.lab) || ""}</div>` : ""}</div></div><span class="ft">${FT}</span>${ctlHtml(!!st.fim)}${st.fim ? "" : '<div class="bar"><i></i></div>'}`;
+  bindCtl(card);
   card.style.display = "flex";
+  cur.style.opacity = "0";
+  steps.style.display = "none";
   requestAnimationFrame(() => card.classList.add("on"));
   box.style.display = "none";
   hole.style.display = "none";
+  card.querySelectorAll("li").forEach((li, i) => setTimeout(() => {
+   if (my === run || st.fim) li.classList.add("in");
+  }, 500 + i * (st.fim ? 350 : 1100)));
   if (st.fim) return;
-  await sleep(2600);
+  bar(card, dur);
+  await sleep(dur);
   if (my !== run || paused) return;
   go(idx + 1);
  }
  async function go(n) {
   if (!box) return;
-  if (n >= ROT.length) {
-   fim();
-   return;
-  }
+  if (n >= ROT.length) n = ROT.length - 1;
   const my = ++run;
   idx = n;
   const st = ROT[n];
-  if (st.pre) st.pre();
+  if (st.pre) await st.pre();
   if (st.card) {
    await showCard(st, my);
    return;
   }
   cur.style.opacity = "1";
+  steps.style.display = "flex";
+  drawSteps();
   card.classList.remove("on");
   setTimeout(() => {
    if (!card.classList.contains("on")) card.style.display = "none";
-  }, 400);
+  }, 450);
   let el = (st.go || st.el)();
   if (!el) return go(n + 1);
-  ui(st, 0);
+  box.style.display = "none";
   spot(null);
-  place(el);
   await moveTo(el);
   if (my !== run) return;
-  el = (st.go || st.el)() || el;
-  spot(el);
-  place(el);
-  const dur = Math.max(3800, st.p.length * 42);
-  ui(st, dur);
   if (st.act) {
-   await sleep(900);
-   if (my !== run) return;
    await st.act(el);
-   await sleep(500);
-   const e2 = (st.go || st.el)();
-   if (e2) {
-    spot(e2);
-    place(e2);
-   }
+   await sleep(650);
+   if (my !== run) return;
   }
-  await sleep(dur - (st.act ? 1400 : 0));
+  el = st.go2 && st.go2() || (st.go || st.el)() || el;
+  el.scrollIntoView({
+   block: "center",
+   inline: "nearest",
+   behavior: "instant"
+  });
+  await sleep(60);
+  const P = val(st.p);
+  const dur = Math.max(4600, P.replace(/<[^>]+>/g, "").length * 52);
+  spot(el);
+  ui(st, P, dur);
+  place(el);
+  await sleep(dur);
   if (my !== run || paused) return;
   go(n + 1);
  }
- function fim() {
+ function explorar() {
   run++;
-  [ hole, box, cur, card ].forEach(x => x && x.remove());
-  hole = box = cur = card = null;
+  [ hole, box, cur, card, blk, steps ].forEach(x => x && x.remove());
+  hole = box = cur = card = blk = steps = null;
   removeEventListener("resize", onRs);
-  limpa();
   try {
-   localStorage.setItem("conciliaDemo_tourVisto", "1");
+   if (typeof AFTER === "function") AFTER();
   } catch (e) {}
+  let b = document.getElementById("tourBtn");
+  if (!b) {
+   b = document.createElement("button");
+   b.id = "tourBtn";
+   b.type = "button";
+   b.innerHTML = '<svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><b>Ver o tour de novo</b>';
+   b.onclick = () => tourIniciar();
+   document.body.appendChild(b);
+  }
+  b.style.display = "flex";
  }
  const onRs = () => {
   if (!box || box.style.display === "none") return;
   const st = ROT[idx];
-  const el = st && (st.go || st.el) && (st.go || st.el)();
+  const el = st && (st.go || st.el) && (st.go2 && st.go2() || (st.go || st.el)());
   spot(el);
   place(el);
  };
- window.tourIniciar = function() {
-  fim();
+ window.tourIniciar = async function() {
+  run++;
+  const tb = document.getElementById("tourBtn");
+  if (tb) tb.style.display = "none";
+  [ hole, box, cur, card, blk, steps ].forEach(x => x && x.remove());
   paused = false;
+  blk = document.createElement("div");
+  blk.id = "tourBlock";
+  [ "click", "dblclick", "mousedown", "wheel", "touchstart", "contextmenu" ].forEach(ev => blk.addEventListener(ev, e => {
+   e.preventDefault();
+   e.stopPropagation();
+  }, {
+   passive: false
+  }));
   hole = document.createElement("div");
   hole.id = "tourHole";
   box = document.createElement("div");
   box.id = "tourBox";
   card = document.createElement("div");
   card.id = "tourCard";
+  steps = document.createElement("div");
+  steps.id = "tourSteps";
   cur = document.createElement("div");
   cur.id = "tourCursor";
   cur.innerHTML = '<svg class="ptr" viewBox="0 0 24 24"><path d="M2 2 L2 20 L7 15 L11 23 L14 21.6 L10 14 L17 14 Z" fill="#fff" stroke="#16294A" stroke-width="1.6"/></svg><svg class="mini bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><span class="rip"></span>';
-  document.body.append(hole, box, card, cur);
+  document.body.append(blk, hole, box, steps, card, cur);
   addEventListener("resize", onRs);
   go(0);
  };
  addEventListener("keydown", e => {
-  if (!box) return;
-  if (e.key === "Escape") fim();
+  if (!box || !blk) return;
+  if ([ "ArrowRight", "ArrowLeft", " " ].includes(e.key)) e.preventDefault();
   if (e.key === "ArrowRight") ctrl("n");
   if (e.key === "ArrowLeft") ctrl("v");
-  if (e.key === " ") {
-   e.preventDefault();
-   ctrl("p");
-  }
- });
- addEventListener("load", () => setTimeout(() => tourIniciar(), 900));
+  if (e.key === " ") ctrl("p");
+  if (e.key === "Escape" || e.key === "Tab") e.preventDefault();
+ }, true);
+ addEventListener("load", () => setTimeout(() => tourIniciar(), 700));
 })();
 </script>
 
