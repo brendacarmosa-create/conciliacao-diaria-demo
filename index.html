@@ -2275,13 +2275,7 @@ carregarExemplo();
    ctrl("p");
   }
  });
- addEventListener("load", () => setTimeout(() => {
-  let v = null;
-  try {
-   v = localStorage.getItem("conciliaDemo_tourVisto");
-  } catch (e) {}
-  if (!v) tourIniciar();
- }, 1200));
+ addEventListener("load", () => setTimeout(() => tourIniciar(), 900));
 })();
 </script>
 
